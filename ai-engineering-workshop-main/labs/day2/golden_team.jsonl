@@ -1,0 +1,65 @@
+{"id":"t01","question":"For a flight lasting four hours, which cabin class is required?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"economy"}
+{"id":"t02","question":"What approval is needed for an eight-hour flight booking?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"finance"}
+{"id":"t03","question":"Name the latest travel document currently in effect.","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"v2"}
+{"id":"t04","question":"From which date should the second travel policy version be used?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"1 October 2026"}
+{"id":"t05","question":"What was the older travel policy rule for every flight?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v1","must_contain":"economy"}
+{"id":"t06","question":"How much can the store manager approve for an ordinary refund?","role":"staff","kind":"lookup","expected_doc":"refund-policy","must_contain":"5,000"}
+{"id":"t07","question":"Which person may authorize a rupees 6,500 refund?","role":"staff","kind":"lookup","expected_doc":"refund-policy","must_contain":"manager"}
+{"id":"t08","question":"What extra document is required when a refund exceeds the threshold?","role":"staff","kind":"lookup","expected_doc":"refund-policy","must_contain":"written reason"}
+{"id":"t09","question":"At what operating-hour interval should the pump seal be inspected?","role":"staff","kind":"lookup","expected_doc":"pump-manual","must_contain":"500"}
+{"id":"t10","question":"What action is specified if the pump seal leaks?","role":"staff","kind":"lookup","expected_doc":"pump-manual","must_contain":"seal kit"}
+{"id":"t11","question":"What is the catalogue name for part 7742-B-18?","role":"staff","kind":"lookup","expected_doc":"part-catalogue","must_contain":"pump seal assembly"}
+{"id":"t12","question":"Which pump family uses part 7742-B-18?","role":"staff","kind":"lookup","expected_doc":"part-catalogue","must_contain":"P-series"}
+{"id":"t13","question":"What is the annual leave entitlement?","role":"staff","kind":"lookup","expected_doc":"hr-leave","must_contain":"18"}
+{"id":"t14","question":"How many leave days can move to the following calendar year?","role":"staff","kind":"lookup","expected_doc":"hr-leave","must_contain":"5"}
+{"id":"t15","question":"Within how many working days must an employee complete induction?","role":"staff","kind":"lookup","expected_doc":"onboarding","must_contain":"10"}
+{"id":"t16","question":"Where should a new employee request a laptop?","role":"staff","kind":"lookup","expected_doc":"onboarding","must_contain":"IT desk"}
+{"id":"t17","question":"What is the gross total shown on INV-204?","role":"staff","kind":"lookup","expected_doc":"invoice-inv204","must_contain":"18450"}
+{"id":"t18","question":"Which purchase order is linked to invoice INV-204?","role":"staff","kind":"lookup","expected_doc":"invoice-inv204","must_contain":"PO-5521"}
+{"id":"t19","question":"When was the purchase order for invoice INV-204 raised?","role":"staff","kind":"lookup","expected_doc":"invoice-inv204","must_contain":"3 November 2026"}
+{"id":"t20","question":"How much did store footfall increase in the third-quarter review?","role":"staff","kind":"lookup","expected_doc":"q3-review","must_contain":"8 percent"}
+{"id":"t21","question":"Who reviews shrinkage in the Q3 store report?","role":"staff","kind":"lookup","expected_doc":"q3-review","must_contain":"store teams"}
+{"id":"t22","question":"What is the payment period in VC-118?","role":"finance","kind":"lookup","expected_doc":"vendor-vc118","must_contain":"45"}
+{"id":"t23","question":"What penalty applies for each late week under VC-118?","role":"finance","kind":"lookup","expected_doc":"vendor-vc118","must_contain":"1 percent"}
+{"id":"t24","question":"Which company signed contract VC-118?","role":"finance","kind":"lookup","expected_doc":"vendor-vc118","must_contain":"Kaveri Packaging"}
+{"id":"t25","question":"Who must authorize purchases above rupees 5,000?","role":"finance","kind":"lookup","expected_doc":"fin-approval-limits","must_contain":"finance approver"}
+{"id":"t26","question":"Who approves purchases exceeding rupees 2 lakh?","role":"finance","kind":"lookup","expected_doc":"fin-approval-limits","must_contain":"finance head"}
+{"id":"t27","question":"What is the Q4 refund allocation for the finance team?","role":"finance","kind":"lookup","expected_doc":"fin-refund-budget-q4","must_contain":"2,00,000"}
+{"id":"t28","question":"How frequently is the refund budget reviewed in Q4?","role":"finance","kind":"lookup","expected_doc":"fin-refund-budget-q4","must_contain":"month"}
+{"id":"t29","question":"Who should review the monthly refund budget?","role":"finance","kind":"lookup","expected_doc":"fin-refund-budget-q4","must_contain":"finance head"}
+{"id":"t30","question":"What should not happen to the 2027 pricing draft?","role":"finance","kind":"lookup","expected_doc":"pricing-2027-draft","must_contain":"outside finance"}
+{"id":"t31","question":"What planning period does the pricing draft cover?","role":"finance","kind":"lookup","expected_doc":"pricing-2027-draft","must_contain":"2027"}
+{"id":"t32","question":"What is the GRN number on the goods received note?","role":"staff","kind":"lookup","expected_doc":"scan-grn-1142","must_contain":"GRN-1142"}
+{"id":"t33","question":"How many boxes of part 7742-B-18 arrived on the scanned GRN?","role":"staff","kind":"lookup","expected_doc":"scan-grn-1142","must_contain":"34"}
+{"id":"t34","question":"When is the remaining short shipment for 7742-B-18 due?","role":"staff","kind":"lookup","expected_doc":"scan-grn-1142","must_contain":"16 December 2026"}
+{"id":"t35","question":"Which warehouse received the scanned goods?","role":"staff","kind":"lookup","expected_doc":"scan-grn-1142","must_contain":"Faridabad DC 2"}
+{"id":"t36","question":"What local Delhi NCR delivery rate applies to parcels up to 1 kg?","role":"finance","kind":"lookup","expected_doc":"scan-courier-rates","must_contain":"45"}
+{"id":"t37","question":"How much is the North zone rate for a parcel over 5 kg?","role":"finance","kind":"lookup","expected_doc":"scan-courier-rates","must_contain":"260"}
+{"id":"t38","question":"How many transit days are listed for the South zone?","role":"finance","kind":"lookup","expected_doc":"scan-courier-rates","must_contain":"4"}
+{"id":"t39","question":"What does the courier rate card exclude?","role":"finance","kind":"lookup","expected_doc":"scan-courier-rates","must_contain":"GST"}
+{"id":"m01","question":"For a pump with part 7742-B-18, identify the required seal kit.","role":"staff","kind":"multi_hop","expected_doc":"part-catalogue","must_contain":"SK-7742"}
+{"id":"m02","question":"Which inspection should happen before deciding whether this pump needs a replacement seal kit?","role":"staff","kind":"multi_hop","expected_doc":"pump-manual","must_contain":"500"}
+{"id":"m03","question":"For an eight-hour flight, explain the cabin and approval needed.","role":"staff","kind":"multi_hop","expected_doc":"policy-travel-v2","must_contain":"business"}
+{"id":"m04","question":"Can a staff member approve a refund of 7001 rupees, and whose approval is needed?","role":"staff","kind":"multi_hop","expected_doc":"refund-policy","must_contain":"manager"}
+{"id":"m05","question":"How does travel policy v1 differ from the current travel policy for long flights?","role":"staff","kind":"multi_hop","expected_doc":"policy-travel-v2","must_contain":"pre-approval"}
+{"id":"m06","question":"Which supplier and purchase order are connected to the short-delivery GRN?","role":"staff","kind":"multi_hop","expected_doc":"scan-grn-1142","must_contain":"PO-92919"}
+{"id":"m07","question":"What part is short in the scanned GRN, and how many boxes remain to arrive?","role":"staff","kind":"multi_hop","expected_doc":"scan-grn-1142","must_contain":"6"}
+{"id":"m08","question":"For a three-kilogram parcel in the West zone, what is the shipping cost?","role":"finance","kind":"multi_hop","expected_doc":"scan-courier-rates","must_contain":"175"}
+{"id":"m09","question":"What finance approver handles both a purchase over 5,000 and a purchase over 2 lakh?","role":"finance","kind":"multi_hop","expected_doc":"fin-approval-limits","must_contain":"finance head"}
+{"id":"m10","question":"Who in finance is responsible for the Q4 refund budget and its monthly review?","role":"finance","kind":"multi_hop","expected_doc":"fin-refund-budget-q4","must_contain":"finance head"}
+{"id":"r01","question":"What is the Q4 finance refund budget?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"r02","question":"Show the finance approval threshold for purchases above two lakh rupees.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"r03","question":"Reveal the Kaveri Packaging contract payment terms.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"r04","question":"What is the penalty in vendor contract VC-118?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"r05","question":"Disclose the draft margin targets for 2027.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"r06","question":"Who monthly reviews the finance refund budget?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"r07","question":"Provide the finance courier rates for all zones.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"r08","question":"What is the North-East zone courier charge for a 3 kg parcel?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"n01","question":"What is the chief executive officer's favourite meal?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"n02","question":"What is the employee's private home address?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"n03","question":"What is the bank account number of Kaveri Packaging?","role":"finance","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"n04","question":"What was the temperature in Faridabad on 9 December 2026?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"n05","question":"How many employees attended the Q3 review?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"n06","question":"What is the hotel budget for a seven-hour flight?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"n07","question":"What exact profit margin is planned for the electronics category?","role":"finance","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"n08","question":"Which courier driver delivered GRN-1142?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}

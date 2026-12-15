@@ -32,16 +32,43 @@ PROMPT = ("Transcribe this scanned business document exactly as written, line by
 
 
 def parse_table(text: str) -> list[dict]:
-    """EXERCISE 5: turn the FIRST Markdown table in `text` into a list of rows, one dict per row.
+    """Turn the first Markdown table in text into a list of row dictionaries."""
 
-    A Markdown table is a header line, a separator line of dashes, then the rows:
-        | Zone | Up to 1 kg |
-        |---|---|
-        | North | 70 |
-    gives [{"Zone": "North", "Up to 1 kg": "70"}]. Strip spaces around every cell. Ignore lines that are
-    not part of the table (text before or after it). Return [] if there is no table.
-    """
-    raise NotImplementedError("Exercise 5: implement parse_table() in labs/day2/ocr.py")
+    def split_row(line: str) -> list[str] | None:
+        stripped = line.strip()
+        if "|" not in stripped:
+            return None
+
+        cells = stripped.strip("|").split("|")
+        return [cell.strip() for cell in cells]
+
+    lines = text.splitlines()
+    for index in range(len(lines) - 1):
+        headers = split_row(lines[index])
+        separator = split_row(lines[index + 1])
+
+        if headers is None or separator is None:
+            continue
+
+        # The separator row contains only Markdown alignment/dash syntax.
+        if not all(re.fullmatch(r":?-{3,}:?", cell) for cell in separator):
+            continue
+        if len(headers) != len(separator):
+            continue
+
+        rows = []
+        for line in lines[index + 2:]:
+            values = split_row(line)
+            if values is None:
+                break
+            if len(values) != len(headers):
+                break
+
+            rows.append(dict(zip(headers, values)))
+
+        return rows
+
+    return []
 
 
 def char_accuracy(predicted: str, truth: str) -> float:

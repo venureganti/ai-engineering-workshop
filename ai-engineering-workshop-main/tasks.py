@@ -316,6 +316,16 @@ def t_ocr_day2_mock(opts):
     return py_module("labs.day2.ocr", "--mock")
 
 
+def t_attack_day2(opts):
+    """Day 2 Step 9: test prompt-injection movement and finance-only access through re-ranking"""
+    return py_module("labs.day2.attack")
+
+
+def t_attack_day2_mock(opts):
+    """Day 2 Step 9: offline, deterministic attack and permission test (no model call)"""
+    return py_module("labs.day2.attack", "--mock")
+
+
 # -------------------------------------------------------------------- day 3 -----
 def t_mcp_day3(opts):
     """Day 3: start your MCP server over stdio, list and call its tools, write results/mcp_check.md (offline)"""
@@ -430,7 +440,8 @@ SECTIONS = [
                ("demo-contracts", t_demo_contracts), ("demo-contracts-mock", t_demo_contracts_mock),
                ("cache-check", t_cache_check), ("cache-check-mock", t_cache_check_mock), ("quantize", t_quantize)]),
     ("Day 2", [("eval-day2", t_eval_day2), ("accept-day2", _accept(2)), ("ocr-day2", t_ocr_day2),
-               ("ocr-day2-mock", t_ocr_day2_mock), ("demo-metrics", t_demo_metrics),
+               ("ocr-day2-mock", t_ocr_day2_mock), ("attack-day2", t_attack_day2),
+               ("attack-day2-mock", t_attack_day2_mock), ("demo-metrics", t_demo_metrics),
                ("demo-fusion", t_demo_fusion), ("demo-permissions", t_demo_permissions)]),
     ("Day 3", [("run-day3", t_run_day3), ("sandbox", t_sandbox), ("mcp-day3", t_mcp_day3),
                ("mcp-server", t_mcp_server), ("accept-day3", _accept(3)),

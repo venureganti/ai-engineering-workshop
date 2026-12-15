@@ -7,13 +7,29 @@ scored separately: restricted items by the permission test, no-answer items by h
 
 
 def recall_at_k(first_hit_ranks: list, k: int) -> float:
-    """EXERCISE 4: share of questions whose first relevant chunk is in the top k. None means not found."""
-    raise NotImplementedError("Exercise 4: implement recall_at_k()")
+    """Share of questions whose first relevant chunk is in the top k."""
+    if not first_hit_ranks:
+        return 0.0
+
+    found_in_top_k = sum(
+        1 for rank in first_hit_ranks
+        if rank is not None and rank <= k
+    )
+
+    return found_in_top_k / len(first_hit_ranks)
 
 
 def mrr(first_hit_ranks: list) -> float:
-    """EXERCISE 4: mean reciprocal rank, the average of 1 / rank (0 when not found)."""
-    raise NotImplementedError("Exercise 4: implement mrr()")
+    """Mean reciprocal rank, with 0 for questions where no result was found."""
+    if not first_hit_ranks:
+        return 0.0
+
+    reciprocal_ranks = [
+        1 / rank if rank is not None else 0.0
+        for rank in first_hit_ranks
+    ]
+
+    return sum(reciprocal_ranks) / len(first_hit_ranks)
 
 
 def first_hit_rank(question: dict, results: list[dict]):
