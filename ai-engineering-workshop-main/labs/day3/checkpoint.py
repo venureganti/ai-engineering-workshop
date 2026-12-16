@@ -15,7 +15,39 @@ def run_resumable(steps: list[tuple[str, callable]], state_path: Path) -> list[s
       BEFORE moving on, so a crash after the call never repeats it.
     - Return the names of the steps that ran in this call.
     """
-    raise NotImplementedError("Exercise 4: implement run_resumable()")
+    # Step 1: Read previously completed steps
+    state = read_state(state_path)
+    done = state.get("done", [])
+
+    # Track steps executed during this invocation
+    ran = []
+
+    # Step 2: Process each workflow step
+    for step_name, step_function in steps:
+
+        # Skip already completed steps
+        if step_name in done:
+            continue
+
+        # Execute the step
+        step_function()
+
+        # Record the completed step
+        done.append(step_name)
+
+        # Step 3: Save checkpoint immediately
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+
+        state_path.write_text(
+            json.dumps({"done": done}, indent=2),
+            encoding="utf-8"
+        )
+
+        ran.append(step_name)
+
+    # Step 4: Return steps executed in this call
+    return ran
+
 
 
 def read_state(state_path: Path) -> dict:

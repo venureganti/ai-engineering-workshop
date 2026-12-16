@@ -65,7 +65,37 @@ def draft(order_id: str, amount: float) -> dict:
     4. Return {"order_id": ..., "amount": ..., "needs_approval": needs_approval(amount), "executed": False}.
     Never call SYSTEM.refund() here: drafting is read-only.
     """
-    raise NotImplementedError("Exercise 5: implement draft() in labs/day3/mcp_server.py")
+     # Step 1: Validate the tool arguments
+    tools.validate_tool_call(
+        "draft_refund",
+        {
+            "order_id": order_id,
+            "amount": amount
+        }
+    )
+
+    # Step 2: Retrieve the order
+    order = SYSTEM.get(order_id)
+
+    if order is None:
+        raise tools.ToolError(f"no order with id {order_id}")
+
+    # Step 3: Check refund amount against original order amount
+    order_amount = order["amount"]
+
+    if amount > order_amount:
+        raise tools.ToolError(
+            f"refund amount {amount} is larger than order amount {order_amount}"
+        )
+
+    # Step 4: Return the refund proposal
+    return {
+        "order_id": order_id,
+        "amount": amount,
+        "needs_approval": needs_approval(amount),
+        "executed": False
+    }
+
 
 
 if __name__ == "__main__":

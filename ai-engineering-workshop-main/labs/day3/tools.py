@@ -26,7 +26,42 @@ def validate_tool_call(name: str, args: dict) -> None:
     exactly 8 digits (the message must say what was received, e.g. "order_id must be 8 digits; got 6");
     amount is not a number above zero. Return None when the call is valid.
     """
-    raise NotImplementedError("Exercise 1: implement validate_tool_call()")
+    if name not in CONTRACTS:
+        raise ToolError(f"unknown tool: {name}")
+
+    # Define required_args before using it
+    required_args = CONTRACTS[name]["args"]
+
+    # Check required arguments
+    for arg_name in required_args:
+        if arg_name not in args:
+            raise ToolError(f"missing required argument: {arg_name}")
+
+    # Validate order ID
+    if "order_id" in args:
+        order_id = str(args["order_id"])
+        if not re.fullmatch(r"\d{8}", order_id):
+            raise ToolError(
+                f"order_id must be 8 digits; got {len(order_id)}"
+            )
+
+    # Validate amount
+    if "amount" in args:
+        amount = args["amount"]
+
+        if isinstance(amount, bool) or not isinstance(amount, (int, float)):
+            raise ToolError("amount must be a number above zero")
+
+        if amount <= 0:
+            raise ToolError("amount must be a number above zero")
+
+    # Validate string arguments
+    for arg_name, expected_type in required_args.items():
+        if expected_type == "str" and not isinstance(args[arg_name], str):
+            raise ToolError(f"{arg_name} must be a string")
+
+    return None
+
 
 
 def get_order_status(system: OrdersSystem, order_id: str) -> dict:
@@ -49,4 +84,43 @@ def execute_refund(system: OrdersSystem, store: dict, order_id: str, amount: int
     The store survives a retry, so a timed-out call that already succeeded is never repeated.
     Approval is checked by approve_and_execute() in approvals.py, not here.
     """
-    raise NotImplementedError("Exercise 2: implement execute_refund()")
+    # 1. Validate the tool call
+    validate_tool_call(
+        "execute_refund",
+        {
+            "order_id": order_id,
+            "amount": amount,
+            "idempotency_key": idempotency_key,
+            "approval_id": approval_id
+        }
+    )
+
+    # 2. Prepare request arguments
+    request_args = {
+        "order_id": order_id,
+        "amount": amount,
+        "approval_id": approval_id
+    }
+
+    # 3. Check whether this request was already processed
+    if idempotency_key in store:
+        existing = store[idempotency_key]
+
+        if existing["args"] != request_args:
+            raise ToolError(
+                "idempotency key reused for a different refund"
+            )
+
+        # Return the previous result without executing again
+        return existing["result"]
+
+    # 4. Execute the refund
+    result = system.refund(order_id, amount)
+
+    # 5. Save the result for future retries
+    store[idempotency_key] = {
+        "args": request_args,
+        "result": result
+    }
+
+    return result
