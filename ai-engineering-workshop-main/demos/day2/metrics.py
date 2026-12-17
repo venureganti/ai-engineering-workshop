@@ -99,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     print("Judge calibration: 40 of 50 answers agree with humans")
     print("  Observed agreement = 0.80")
     print("  Chance agreement   = 0.54")
-    print(f"  Cohen's kappa      = {kappa:.2f}")
+    print(f"  kappa    = {kappa:.2f}")
 
     print()
     print("Report the number of questions behind every metric. Fifty items is a small sample.")
