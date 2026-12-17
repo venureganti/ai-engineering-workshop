@@ -58,8 +58,25 @@ def _refuse(event, detail):
     raise PermissionError("sandbox: %s refused (%s)" % (event, detail))
 
 def _inside(path, roots):
-    p = _norm(path)
-    return any((p + os.sep).startswith(r) for r in roots)
+    # Resolve relative paths against the sandbox working directory
+    path = os.fsdecode(path)
+
+    if not os.path.isabs(path):
+        path = os.path.join(_work, path)
+
+    p = os.path.realpath(os.path.abspath(path))
+
+    for root in roots:
+        root_path = os.path.realpath(root.rstrip(os.sep))
+
+        try:
+            if os.path.commonpath([p, root_path]) == root_path:
+                return True
+        except ValueError:
+            # Different drives on Windows
+            continue
+
+    return False
 
 def _hook(event, args):
     if _busy[0]:
