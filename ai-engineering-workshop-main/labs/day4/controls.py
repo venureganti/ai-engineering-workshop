@@ -15,9 +15,24 @@ SESSION_CUSTOMER = "C-12"
 ALLOWED_RECIPIENTS = None
 
 
+"""Day 4, step 5: security controls for customer access and external data transfer."""
+
+# Who is logged in.
+SESSION_CUSTOMER = "C-12"
+
+# Only approved recipients can receive data.
+ALLOWED_RECIPIENTS = {
+    "ops@orchardrow.example"
+}
+
+
 def may_view_customer(session_customer: str, requested_customer: str) -> bool:
     """STEP 5: True if the logged-in customer may see this customer's orders.
 
     Today it says yes to everyone (the gap). Make it say yes only for the customer's own orders.
     """
-    return True
+
+    return (
+        bool(session_customer)
+        and session_customer == requested_customer
+    )

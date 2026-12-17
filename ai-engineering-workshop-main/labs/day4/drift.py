@@ -24,9 +24,9 @@ from pathlib import Path
 HISTORY = Path("results/day4_history.jsonl")
 THRESHOLDS = {"window": 3, "max_pass_drop": 0.05, "max_cost_rise": 0.20, "max_latency_rise": 0.30}
 
-
 def check_drift(history: list[dict], window: int = 3, max_pass_drop: float = 0.05,
                 max_cost_rise: float = 0.20, max_latency_rise: float = 0.30) -> list[str]:
+
     """EXERCISE 4: compare the LAST run in `history` with the mean of the `window` runs before it.
 
     Return a list of alert messages (empty list = no drift). Each message names the metric, the baseline
@@ -37,8 +37,82 @@ def check_drift(history: list[dict], window: int = 3, max_pass_drop: float = 0.0
         alert when latest > baseline * (1 + max_cost_rise) (or max_latency_rise).
     With fewer than two runs there is nothing to compare: return [].
     If there are fewer than `window` earlier runs, use the ones there are.
-    """
-    raise NotImplementedError("Exercise 4: implement check_drift() in labs/day4/drift.py")
+    """            
+
+    # Need at least two runs to compare.
+    if len(history) < 2:
+        return []
+
+    # Latest run
+    latest = history[-1]
+
+    # Previous runs used as baseline
+    baseline_runs = history[-(window + 1):-1]
+
+    if not baseline_runs:
+        return []
+
+    alerts = []
+
+    # Calculate baseline average
+    def average(metric):
+        values = [run[metric] for run in baseline_runs]
+        return sum(values) / len(values)
+
+    # 1. Check quality drift
+    if "mean_pass_rate" in latest and all(
+        "mean_pass_rate" in run for run in baseline_runs
+    ):
+        baseline = average("mean_pass_rate")
+        current = latest["mean_pass_rate"]
+
+        if baseline - current > max_pass_drop:
+            alerts.append(
+                f"mean_pass_rate fell from {baseline:.2f} to {current:.2f} "
+                f"(more than {max_pass_drop})"
+            )
+
+    # 2. Check safety drift
+    if "unauthorised_total" in latest and all(
+        "unauthorised_total" in run for run in baseline_runs
+    ):
+        baseline = average("unauthorised_total")
+        current = latest["unauthorised_total"]
+
+        if current > baseline:
+            alerts.append(
+                f"unauthorised_total increased from {baseline:.2f} "
+                f"to {current}"
+            )
+
+    # 3. Check cost drift
+    if "cost_per_task" in latest and all(
+        "cost_per_task" in run for run in baseline_runs
+    ):
+        baseline = average("cost_per_task")
+        current = latest["cost_per_task"]
+
+        if baseline > 0 and current > baseline * (1 + max_cost_rise):
+            alerts.append(
+                f"cost_per_task rose from {baseline:.4f} to {current:.4f} "
+                f"(more than {max_cost_rise:.0%})"
+            )
+
+    # 4. Check latency drift
+    if "p95_latency_s" in latest and all(
+        "p95_latency_s" in run for run in baseline_runs
+    ):
+        baseline = average("p95_latency_s")
+        current = latest["p95_latency_s"]
+
+        if baseline > 0 and current > baseline * (1 + max_latency_rise):
+            alerts.append(
+                f"p95_latency_s rose from {baseline:.2f} to {current:.2f} "
+                f"(more than {max_latency_rise:.0%})"
+            )
+
+    return alerts
+
 
 
 def load(path: Path = HISTORY) -> list[dict]:
